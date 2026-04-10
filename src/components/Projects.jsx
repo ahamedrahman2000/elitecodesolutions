@@ -17,7 +17,7 @@ export default function Projects() {
     },
     {
       name: "NJV Travels",
-      url: "https://njvtravels.netlify.app",
+      url: "",
       desc: "Travel booking website",
     },
     {
