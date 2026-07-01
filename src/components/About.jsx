@@ -39,7 +39,7 @@ export default function About() {
         </h2>
 
         <p className="text-xs sm:text-sm text-gray-500 mb-8 max-w-xl mx-auto">
-          At EliteCodeSolutions, we build modern websites and mobile apps using
+          At MegaMind Business Solutions, we build modern websites and mobile apps using
           the latest technologies to help your business grow.
         </p>
 

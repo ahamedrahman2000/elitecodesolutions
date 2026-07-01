@@ -3,136 +3,85 @@ export default function Pricing() {
 
   const plans = [
     {
-      name: "Basic Website",
-      oldPrice: "₹5000",
-      price: "₹3500",
-      emi: "₹1500/month",
-      desc: "Perfect for small businesses",
-      features: [
-        "3-5 Pages",
-        "Responsive Design",
-        "Basic SEO",
-        "Fast Delivery",
-      ],
+      name: "Basic",
+      price: "₹3,500",
+      oldPrice: "₹5,000",
+      emi: "₹1,500/mo",
+      features: ["3-5 Pages", "Responsive", "Basic SEO", "Fast Delivery"],
     },
     {
-      name: "Business Website",
-      oldPrice: "₹12000",
-      price: "₹7000 - ₹12000",
-      emi: "₹2000 - ₹3000/month",
-      desc: "Best for growing businesses",
-      features: [
-        "Custom Design",
-        "Admin Panel",
-        "Authentication",
-        "Database Integration",
-      ],
+      name: "Business",
+      price: "₹7,000",
+      oldPrice: "₹12,000",
+      emi: "₹2,000/mo",
+      features: ["Custom Design", "Admin Panel", "Authentication", "Database"],
       highlight: true,
     },
     {
       name: "E-Commerce",
-      oldPrice: "₹15000",
-      price: "₹10000 - ₹15000",
-      emi: "₹3000 - ₹4000/month",
-      desc: "Complete online store",
-      features: [
-        "Product Management",
-        "Cart & Checkout",
-        "Payment Integration",
-        "Order System",
-      ],
+      price: "₹10,000",
+      oldPrice: "₹15,000",
+      emi: "₹3,000/mo",
+      features: ["Products", "Cart & Checkout", "Payments", "Orders"],
     },
   ];
 
   return (
-    <section id="pricing" className="py-12 px-4 bg-gray-50">
-      <div className="max-w-6xl mx-auto text-center">
-        {/* Heading */}
-        <h2 className="text-xl sm:text-2xl md:text-4xl font-bold mb-2">
-          Pricing Plans
+    <section id="pricing" className="py-16 px-4 bg-gray-50">
+      <div className="max-w-6xl mx-auto">
+        <h2 className="text-3xl font-bold text-center text-gray-900 mb-2">
+          Simple Pricing
         </h2>
-
-        <p className="text-xs sm:text-sm text-gray-500 mb-6">
-          Affordable pricing with flexible payment options
+        <p className="text-center text-gray-500 mb-10">
+          Choose the plan that fits your needs
         </p>
 
-        {/* Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {plans.map((plan, i) => (
             <div
               key={i}
-              className={`relative p-5 rounded-xl border transition hover:shadow-lg ${
+              className={`rounded-xl p-6 text-center transition-all duration-300 ${
                 plan.highlight
-                  ? "bg-black text-white scale-105 border-black"
-                  : "bg-white"
+                  ? "bg-black text-white scale-105 shadow-2xl"
+                  : "bg-white border border-gray-200 hover:shadow-lg"
               }`}
             >
-              {/* Most Popular */}
               {plan.highlight && (
-                <span className="absolute top-3 right-3 text-[10px] bg-white text-black px-2 py-1 rounded-full">
-                  Most Popular
+                <span className="inline-block bg-green-500 text-white text-xs px-3 py-1 rounded-full mb-3">
+                  Best Value
                 </span>
               )}
-
-              {/* Offer */}
-              <span className="text-[10px] bg-green-500 text-white px-2 py-1 rounded-full">
-                Limited Offer
-              </span>
-
-              {/* Title */}
-              <h3 className="mt-3 text-sm sm:text-base font-semibold">
-                {plan.name}
-              </h3>
-
-              {/* Price */}
-              <div className="mt-2">
-                <span
-                  className={`line-through text-xs mr-2 ${
-                    plan.highlight ? "text-gray-300" : "text-gray-400"
-                  }`}
-                >
-                  {plan.oldPrice}
-                </span>
-
-                <span className="text-lg sm:text-xl font-bold">
+              <h3 className="text-xl font-bold">{plan.name}</h3>
+              <div className="mt-3">
+                <span className={`text-3xl font-bold ${plan.highlight ? "text-white" : "text-gray-900"}`}>
                   {plan.price}
                 </span>
+                <span className={`text-sm line-through ml-2 ${plan.highlight ? "text-gray-400" : "text-gray-400"}`}>
+                  {plan.oldPrice}
+                </span>
               </div>
-
-              {/* EMI */}
-              <p className="text-[11px] text-green-600 font-bold mt-1">
+              <p className={`text-sm mt-1 ${plan.highlight ? "text-green-400" : "text-green-600"}`}>
                 or {plan.emi}
               </p>
-
-              {/* Description */}
-              <p
-                className={`text-xs mt-2 ${
-                  plan.highlight ? "text-gray-300" : "text-gray-500"
-                }`}
-              >
-                {plan.desc}
-              </p>
-
-              {/* Features */}
-              <ul className="text-xs mt-3 space-y-1 text-center">
+              <div className={`my-4 h-px ${plan.highlight ? "bg-gray-700" : "bg-gray-200"}`}></div>
+              <ul className="space-y-2 text-sm">
                 {plan.features.map((f, idx) => (
                   <li key={idx}>✓ {f}</li>
                 ))}
               </ul>
-
-              {/* CTA */}
               <a
                 href={`https://wa.me/${phone}?text=${encodeURIComponent(
-                  `Hi, I'm interested in your ${plan.name}`,
+                  `Hi, I'm interested in your ${plan.name} plan`,
                 )}`}
                 target="_blank"
                 rel="noreferrer"
+                className="block mt-6"
               >
                 <button
-                  className={`w-full mt-4 py-2 rounded-md text-sm font-medium ${
+                  className={`w-full py-2.5 rounded-lg text-sm font-semibold transition ${
                     plan.highlight
-                      ? "bg-white text-black"
-                      : "bg-black text-white"
+                      ? "bg-white text-black hover:bg-gray-100"
+                      : "bg-black text-white hover:bg-green-600"
                   }`}
                 >
                   Get Started
@@ -141,15 +90,6 @@ export default function Pricing() {
             </div>
           ))}
         </div>
-
-        {/* Bottom Note */}
-        <p className="mt-6 text-xs sm:text-sm font-medium">
-          <span className="text-green-600">Pay in parts</span>
-          <span className="mx-2 text-gray-400">•</span>
-          <span className="text-red-500">No stress</span>
-          <span className="mx-2 text-gray-400">•</span>
-          <span className="text-blue-500">Easy for small businesses</span>
-        </p>
       </div>
     </section>
   );
