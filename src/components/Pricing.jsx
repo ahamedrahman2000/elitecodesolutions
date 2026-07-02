@@ -1,5 +1,5 @@
 export default function Pricing() {
-  const phone = "919884680243";
+  const phone = "918438237072";
 
   const plans = [
     {

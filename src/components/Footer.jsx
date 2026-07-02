@@ -2,7 +2,7 @@ import { FaWhatsapp, FaEnvelope, FaPhoneAlt } from "react-icons/fa";
 
 export default function Footer() {
   const phone = "918438237072";
-  const email = "megaMindbusinesssolutions@gmail.com";
+  const email = "megamindbusinesssolutions@gmail.com";
 
   return (
     <footer className="bg-black text-gray-400">
